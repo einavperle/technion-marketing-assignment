@@ -691,12 +691,13 @@
       const path = event.target.dataset.path;
       if (!path) return;
       const value = event.target.type === 'checkbox' ? event.target.checked : event.target.value;
+      const shouldRerender = event.target.tagName === 'SELECT' || event.target.type === 'checkbox' || path === 'stage1.groupSize';
       setByPath(path, value);
       if (path === 'stage1.groupSize') syncStateWithGroupSize();
       if (path.startsWith('stage1.students')) syncStudentNamesToStage9();
       sanitizeConditionalFields();
       setDirtyAndSave();
-      renderApp();
+      if (shouldRerender) renderApp();
     }
     function renderStepIndicator() {
       const container = document.getElementById('step-indicator');
